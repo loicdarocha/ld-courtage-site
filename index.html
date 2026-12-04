@@ -106,10 +106,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* Hero */
 .hero{position:relative;min-height:clamp(640px,96vh,980px);display:flex;align-items:flex-end;overflow:hidden;padding-block:0}
-.hero-bg{position:absolute;inset:-8% 0 -8% 0;background:var(--pano) center 60%/cover no-repeat;will-change:transform;filter:brightness(.72) saturate(.9)}
+.hero-bg{position:absolute;inset:-8% 0 -8% 0;background:var(--pano) center 60%/cover no-repeat;will-change:transform;filter:brightness(.95) saturate(1.08)}
 .hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .hero-bg video.ready{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,16,.6) 0%,rgba(3,8,16,.42) 35%,rgba(3,8,16,.7) 62%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,10,.38) 0%,rgba(20,12,10,.16) 30%,rgba(20,12,10,.42) 64%,var(--bg) 100%)}
+.hero h1,.hero .lead,.hero .eyebrow,.hero .ra{text-shadow:0 2px 18px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}
 .slogan,.hero .lead{text-shadow:0 2px 30px rgba(0,0,0,.45)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-block:150px 64px}
 .hero .eyebrow{color:var(--hero-acc)}
@@ -528,6 +529,15 @@ body.tone2{background:var(--bg-2)}
 .chip-o:has(input:checked) span{background:var(--cu);border-color:var(--cu);color:var(--on-cu);transform:scale(1.03)}
 .sub-l{font-size:14px;font-weight:600;color:var(--fg-2);margin-top:6px}
 .wiz-next,.wiz-send{justify-self:start;margin-top:6px}
+.wiz-next,.wiz-send{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:16px 30px;font-size:17px;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--cu) 70%,transparent);transition:transform .2s,box-shadow .2s,background .2s}
+.wiz-next svg,.wiz-send svg{width:20px;height:20px;transition:transform .25s}
+.wiz-next:hover,.wiz-send:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px color-mix(in srgb,var(--cu) 80%,transparent)}
+.wiz-next:hover svg,.wiz-send:hover svg{transform:translateX(4px)}
+.wiz-next::after,.wiz-send::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:wizshine 3.2s ease-in-out infinite}
+@keyframes wizshine{0%,55%{left:-60%}85%,100%{left:130%}}
+.wiz-next svg{animation:wiznudge 1.6s ease-in-out infinite}
+@keyframes wiznudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.wiz-next::after,.wiz-send::after,.wiz-next svg{animation:none}}
 .wiz-send svg{width:18px;height:18px;transition:transform .3s}
 .wiz-send:hover svg{transform:translateX(4px)}
 .wiz .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -862,7 +872,7 @@ footer{padding-bottom:130px}
           <div class="chips-o"><label class="chip-o"><input type="radio" name="canal" value="Téléphone" checked><span>Téléphone</span></label><label class="chip-o"><input type="radio" name="canal" value="Visio"><span>Visio</span></label><label class="chip-o"><input type="radio" name="canal" value="À domicile"><span>À domicile</span></label><label class="chip-o"><input type="radio" name="canal" value="À l'agence (Romagnat)"><span>À l'agence</span></label></div>
           <p class="sub-l">Le meilleur moment pour vous joindre</p>
           <div class="chips-o"><label class="chip-o"><input type="radio" name="creneau" value="Matin"><span>Matin</span></label><label class="chip-o"><input type="radio" name="creneau" value="Midi"><span>Midi</span></label><label class="chip-o"><input type="radio" name="creneau" value="Soir"><span>Soir</span></label><label class="chip-o"><input type="radio" name="creneau" value="Peu importe" checked><span>Peu importe</span></label></div>
-          <button type="button" class="btn btn-p wiz-next" id="wizNext2">Continuer</button>
+          <button type="button" class="btn btn-p wiz-next" id="wizNext2"><span>Continuer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </fieldset>
 
         <fieldset class="step-f" data-s="3" hidden><legend>Comment vous recontacter ?</legend>
