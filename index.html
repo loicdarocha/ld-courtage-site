@@ -253,7 +253,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .field label,.field .lab{font-size:15px;font-weight:600}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .row output{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--cu-2)}
-input[type=range]{width:100%;accent-color:var(--cu)}
+input[type=range]{width:100%;accent-color:var(--cu);-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;--pct:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--cu) 0 var(--pct),var(--line) var(--pct) 100%)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--cu)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.08);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.08)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--cu-soft),0 1px 3px rgba(0,0,0,.25)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg-2);padding:4px;border-radius:12px}
 .seg button{flex:1;min-width:52px;font:inherit;font-size:15px;border:0;border-radius:9px;padding:9px 6px;background:none;color:var(--fg-2);cursor:pointer;font-variant-numeric:tabular-nums}
 .seg button[aria-pressed=true]{background:var(--card-2);color:var(--fg);font-weight:600}
@@ -1117,4 +1125,5 @@ footer{padding-bottom:130px}
 })();
 </script>
 
+<script>(function(){function f(i){var mn=+i.min||0,mx=+i.max||100;i.style.setProperty('--pct',((i.value-mn)/(mx-mn)*100)+'%')}document.querySelectorAll('input[type=range]').forEach(function(i){f(i);i.addEventListener('input',function(){f(i)})});document.addEventListener('input',function(e){if(e.target.type==='range')f(e.target)},true);setTimeout(function(){document.querySelectorAll('input[type=range]').forEach(f)},300)})();</script>
 </body></html>
