@@ -1093,7 +1093,8 @@ footer{padding-bottom:130px}
       'Nom':nom,'Téléphone':d.getElementById('ft').value.trim(),'E-mail':mail,'Projet':val('projet'),'Avancement':val('avancement'),
       'Contact préféré':val('canal'),'Créneau':val('creneau'),'Message':(d.getElementById('fm')||{}).value||''};
     if(mail)payload._replyto=mail;
-    fetch('https://formsubmit.co/ajax/contact@ld-courtage.fr',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+    var ac=new AbortController();setTimeout(function(){ac.abort()},12000);
+    fetch('https://formsubmit.co/ajax/contact@ld-courtage.fr',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
     .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;done()})
     .catch(function(){btn.disabled=false;btn.style.opacity='';err.textContent="L'envoi n'a pas abouti. Réessayez, ou appelez-moi directement au 06 15 27 25 45."});
     function done(){
